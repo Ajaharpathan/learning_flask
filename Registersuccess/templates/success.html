@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mystyle.css') }}">
+</head>
+
+
+<style>
+table{
+    border: 2px solid red;
+}
+
+
+</style>
+<body>
+    <h1>confirm your data</h1>
+
+    
+
+
+    <table>
+      {% for k,v in result.items() %}
+      <tr>
+
+        <th>{{k}}</th>
+        <td>{{v}}</td>
+      </tr>
+
+  {%endfor%}
+
+
+    </table>
+
+    <br><br>
+
+
+
+    <img src="static/css/screen1.png" alt="">
+
+</body>
+</html>
