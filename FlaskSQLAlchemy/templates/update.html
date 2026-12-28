@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Department</title>
+</head>
+<body>
+
+    <h2>Update Department</h2>
+
+    <form method="POST">
+
+        Department ID:
+        <input type="text" value="{{ dept.id }}" readonly>
+        <br><br>
+
+        Department Name:
+        <input type="text"
+               name="dname"
+               value="{{ dept.dname }}"
+               required>
+        <br><br>
+
+        <input type="submit" value="Update">
+
+        <a href="{{ url_for('listdept') }}">
+            Back
+        </a>
+
+    </form>
+
+</body>
+</html>
