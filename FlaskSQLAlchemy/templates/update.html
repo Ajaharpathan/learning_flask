@@ -3,31 +3,88 @@
 <html>
 <head>
     <title>Update Department</title>
+
+    <style>
+        body {
+            background-color: #f2f2f2;
+            font-family: Arial;
+        }
+
+        .container {
+            width: 350px;
+            margin: 100px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #218838;
+        }
+
+        a {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-left: 10px;
+        }
+
+        a:hover {
+            background-color: #0056b3;
+        }
+    </style>
+
 </head>
+
 <body>
 
-    <h2>Update Department</h2>
+    <div class="container">
 
-    <form method="POST">
+        <h2>Update Department</h2>
 
-        Department ID:
-        <input type="text" value="{{ dept.id }}" readonly>
-        <br><br>
+        <form method="POST">
 
-        Department Name:
-        <input type="text"
-               name="dname"
-               value="{{ dept.dname }}"
-               required>
-        <br><br>
+            <label>Department ID:</label>
+            <input type="text" value="{{ dept.id }}" readonly>
 
-        <input type="submit" value="Update">
+            <label>Department Name:</label>
+            <input type="text"
+                   name="dname"
+                   value="{{ dept.dname }}"
+                   required>
 
-        <a href="{{ url_for('listdept') }}">
-            Back
-        </a>
+            <input type="submit" value="Update">
 
-    </form>
+            <a href="{{ url_for('listdept') }}">Back</a>
+
+        </form>
+
+    </div>
 
 </body>
 </html>
+```

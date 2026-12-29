@@ -1,44 +1,107 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Department List</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f2f2f2;
+            font-family: Arial;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn {
+            padding: 5px 15px;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+    </style>
 </head>
-<style>
 
-    h1{
-        text-align: center;
-        color: red;
-        
-    }
-
-
-    table{
-        text-align: center;
-        
-    }
-</style>
 <body>
-    <h1>Department Information</h1>
 
- <table border="1" >
-        <tr>
-            <th>Department ID</th>
-            <th>Department Name</th>
-        </tr>
+    <h2>Department List</h2>
 
-        {% for d in dept %}
-        <tr>
-            <td>{{ d.id }}</td>
-            <td>{{ d.dname }}</td>
-            <td><a href="{{ url_for('update', id=d.id) }}">udate</a></td>
-            <td><a href="{{ url_for('delete', id=d.id) }}">delete</a></td>
-        </tr>
-        {% endfor %}
+    <div class="container">
 
-    </table>
+        <div class="table-responsive">
 
+            <table class="table table-bordered table-striped table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Department Name</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for d in dept %}
+                    <tr>
+
+                        <td>{{ d.id }}</td>
+
+                        <td>{{ d.dname }}</td>
+
+                        <td>
+                            <div class="action-buttons">
+
+                                
+                                <a href="{{ url_for('update', id=d.id) }}"
+                                   class="btn btn-warning">
+                                    Update
+                                </a>
+
+                              
+                                <form action="{{ url_for('delete', id=d.id) }}"
+                                      method="POST"
+                                      >
+
+                                    <button type="submit" class="btn btn-danger">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
 
 </body>
 </html>
