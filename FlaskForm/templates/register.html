@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+</head>
+<body>
+    <h2>Registration Form</h2>
+
+   
+
+    <form method="POST">
+        {{ frm.hidden_tag() }}
+
+        <p>
+            {{ frm.name.label }}<br>
+            {{ frm.name() }}
+        </p>
+
+        <p>
+            {{ frm.gender.label }}<br>
+            {{ frm.gender() }}
+        </p>
+
+        <p>
+            {{ frm.address.label }}<br>
+            {{ frm.address() }}
+        </p>
+
+        <p>
+            {{ frm.email.label }}<br>
+            {{ frm.email() }}
+        </p>
+
+        <p>
+            {{ frm.age.label }}<br>
+            {{ frm.age() }}
+        </p>
+
+        <p>
+            {{ frm.course.label }}<br>
+            {{ frm.course() }}
+        </p>
+
+        <p>{{ frm.submit() }}</p>
+    </form>
+</body>
+</html>
